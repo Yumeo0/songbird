@@ -360,6 +360,7 @@ impl Config {
             .clone()
     }
 
+    #[cfg(all(feature = "gateway", any(feature = "serenity", feature = "twilight")))]
     /// Ensures a global disposer has been set, initializing one if not.
     #[must_use]
     pub(crate) fn initialise_disposer(self) -> Self {
@@ -378,7 +379,11 @@ impl Config {
     }
 }
 
-#[cfg(not(feature = "driver"))]
+#[cfg(all(
+    not(feature = "driver"),
+    feature = "gateway",
+    any(feature = "serenity", feature = "twilight")
+))]
 impl Config {
     pub(crate) fn initialise_disposer(self) -> Self {
         self
